@@ -6,48 +6,87 @@
 <title>Bismillah Electric Store — Business Card</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 
   body {
-    background: #2a2a2a;
+    background: #191919;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 48px;
-    padding: 48px 20px;
+    gap: 52px;
+    padding: 52px 24px;
     font-family: 'Barlow', sans-serif;
-    overflow-x: hidden;
   }
 
-  .side-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-  .side-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+  .side-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .side-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.22);
+  }
 
-  /* Standard business card: 3.5" × 2" at 96dpi = 336×192px, scaled up 1.6× = 538×307 */
+  /* Standard business card 3.5"×2" at 96dpi, scaled 1.6× = 538×307px */
   .card {
     width: 538px;
     height: 307px;
-    border-radius: 10px;
+    border-radius: 11px;
     overflow: hidden;
-    box-shadow: 0 24px 64px rgba(0,0,0,0.55), 0 4px 16px rgba(0,0,0,0.3);
+    box-shadow:
+      0 4px 8px rgba(0,0,0,0.14),
+      0 14px 36px rgba(0,0,0,0.42),
+      0 30px 76px rgba(0,0,0,0.56);
   }
 
-  /* ═══════════════ FRONT ═══════════════ */
+  /* ══════════════ FRONT ══════════════ */
   .front {
     width: 100%;
     height: 100%;
-    background: #cc1a1a;
-    background-image: radial-gradient(circle, rgba(255,255,255,0.10) 1px, transparent 1px);
-    background-size: 10px 10px;
+    background: linear-gradient(150deg, #d41515 0%, #bf1010 55%, #a60c0c 100%);
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
   }
 
-  /* Top section */
+  /* Dot texture */
+  .front::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.11) 1px, transparent 1px);
+    background-size: 10px 10px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Gold glow top-right */
+  .front::after {
+    content: '';
+    position: absolute;
+    top: -55px;
+    right: -45px;
+    width: 190px;
+    height: 190px;
+    background: radial-gradient(circle, rgba(245,195,0,0.24) 0%, transparent 68%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Top row ── */
   .f-top {
-    flex: 1;
-    padding: 20px 22px 0;
+    position: relative;
+    z-index: 1;
+    padding: 17px 20px 0;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -55,105 +94,109 @@
 
   .f-name {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 26px;
+    font-size: 28px;
     font-weight: 900;
     color: #fff;
     text-transform: uppercase;
     letter-spacing: 0.01em;
     line-height: 1;
-    white-space: nowrap;
+    text-shadow: 0 2px 14px rgba(0,0,0,0.3);
   }
-  .f-name .highlight { color: #f5c300; }
+  .f-name .hl { color: #f5c300; }
 
   .f-sub {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 700;
-    color: rgba(255,255,255,0.65);
-    letter-spacing: 0.14em;
+    color: rgba(255,255,255,0.58);
+    letter-spacing: 0.19em;
     text-transform: uppercase;
     margin-top: 4px;
   }
 
   .f-badge {
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
     background: #f5c300;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 18px rgba(245,195,0,0.52), 0 2px 6px rgba(0,0,0,0.25);
   }
 
-  /* Address row */
+  /* ── Address ── */
   .f-address {
-    padding: 8px 22px 0;
+    position: relative;
+    z-index: 1;
+    padding: 7px 20px 0;
     display: flex;
     align-items: center;
     gap: 5px;
   }
   .f-address-text {
-    font-size: 10px;
-    color: rgba(255,255,255,0.75);
+    font-size: 9.5px;
+    color: rgba(255,255,255,0.7);
     font-weight: 500;
     white-space: nowrap;
   }
 
+  /* ── Yellow product band ── */
   .f-band {
-    background: #f5c300;
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(90deg, #f5c300 0%, #edb900 100%);
     margin-top: 10px;
     padding: 5px 16px;
     font-size: 7.5px;
-    font-weight: 700;
-    color: #6b4400;
-    letter-spacing: 0.04em;
+    font-weight: 800;
+    color: #4a2e00;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.22);
   }
 
-  /* Bottom: proprietor left, phone right */
-  .f-bottom {
-    padding: 8px 22px 16px;
+  /* ── Bottom area ── */
+  .f-bottom-area {
+    position: relative;
+    z-index: 1;
+    flex: 1;
     display: flex;
-    justify-content: space-between;
     align-items: flex-end;
-    gap: 12px;
+    padding: 0 20px 15px;
   }
 
-  .f-prop-label {
-    font-size: 8px;
+  /* Left: proprietor + phone */
+  .f-left {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 152px;
+  }
+
+  .f-label {
+    font-size: 7.5px;
     font-weight: 700;
-    color: rgba(255,255,255,0.5);
-    letter-spacing: 0.14em;
+    color: rgba(255,255,255,0.42);
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     margin-bottom: 2px;
   }
   .f-prop-name {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 800;
     color: #fff;
     text-transform: uppercase;
     letter-spacing: 0.01em;
-    white-space: nowrap;
-  }
-
-  .f-phone-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 2px;
-  }
-  .f-phone-label {
-    font-size: 8px;
-    font-weight: 700;
-    color: rgba(255,255,255,0.5);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    line-height: 1;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.25);
   }
   .f-phone {
     font-family: 'Barlow Condensed', sans-serif;
@@ -161,112 +204,191 @@
     font-weight: 900;
     color: #f5c300;
     letter-spacing: 0.01em;
-    white-space: nowrap;
+    line-height: 1;
+    text-shadow: 0 1px 8px rgba(245,195,0,0.42);
   }
 
-  /* ═══════════════ BACK ═══════════════ */
-  .back {
-    width: 100%;
-    height: 100%;
-    background: #1a1a1a;
+  /* Right: product icons */
+  .f-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 7px;
+  }
+
+  .icons-row {
+    display: flex;
+    gap: 9px;
+    align-items: flex-end;
+  }
+
+  .picon {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 24px 32px;
+    gap: 3px;
+  }
+  .picon svg {
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.42));
+  }
+  .picon-lbl {
+    font-size: 6px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.52);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: center;
+    white-space: nowrap;
+    line-height: 1;
+  }
+
+  /* ══════════════ BACK ══════════════ */
+  .back {
+    width: 100%;
+    height: 100%;
+    background: #111111;
     position: relative;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 40px;
   }
+
   .back::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse at 50% 40%, rgba(204,26,26,0.20) 0%, transparent 65%);
+    background:
+      radial-gradient(ellipse at 50% 28%, rgba(185,12,12,0.22) 0%, transparent 60%),
+      radial-gradient(circle, rgba(255,255,255,0.042) 1px, transparent 1px);
+    background-size: 100% 100%, 12px 12px;
+    pointer-events: none;
+  }
+
+  .back::after {
+    content: '';
+    position: absolute;
+    bottom: -70px;
+    right: -70px;
+    width: 230px;
+    height: 230px;
+    background: radial-gradient(circle, rgba(245,195,0,0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .b-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
   }
 
   .b-name {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 900;
     color: #fff;
     text-transform: uppercase;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.04em;
     white-space: nowrap;
-    position: relative;
-    z-index: 1;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.45);
   }
-  .b-name .highlight { color: #f5c300; }
+  .b-name .hl { color: #f5c300; }
 
-  .b-line {
-    width: 52px;
+  .b-div {
+    width: 46px;
     height: 2px;
-    background: #cc1a1a;
-    border-radius: 2px;
-    margin: 10px 0 8px;
-    position: relative;
-    z-index: 1;
+    background: linear-gradient(90deg, transparent, #cc1a1a 30%, #cc1a1a 70%, transparent);
+    margin: 10px 0 7px;
   }
 
-  .b-tagline {
-    font-size: 9px;
-    font-weight: 700;
-    color: rgba(255,255,255,0.4);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    position: relative;
-    z-index: 1;
-    margin-bottom: 14px;
-  }
-
-  .b-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    justify-content: center;
-    position: relative;
-    z-index: 1;
-  }
-  .b-chip {
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.13);
-    border-radius: 3px;
-    padding: 3px 8px;
+  .b-tag {
     font-size: 8px;
     font-weight: 700;
-    color: rgba(255,255,255,0.55);
-    letter-spacing: 0.06em;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.24em;
     text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .b-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    width: 100%;
+    max-width: 392px;
+  }
+
+  .b-chip {
+    background: rgba(255,255,255,0.055);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 3px;
+    padding: 4px 6px;
+    font-size: 7px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.48);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: center;
     white-space: nowrap;
   }
 
   @media print {
-    body { background: #fff; padding: 0; gap: 0; min-height: unset; }
+    body {
+      background: #191919 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      padding: 0.3in;
+      gap: 0.4in;
+      min-height: unset;
+    }
     .side-label { display: none; }
-    .card { box-shadow: none; margin: 0.3in auto; display: block; break-inside: avoid; }
+    .card {
+      box-shadow: none;
+      margin: 0 auto;
+      display: block;
+      break-inside: avoid;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .front, .back,
+    .front::before, .front::after,
+    .back::before, .back::after,
+    .f-band, .f-badge, .b-chip {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
   }
 </style>
 </head>
 <body>
 
-  <!-- FRONT -->
+  <!-- ═══════════════ FRONT ═══════════════ -->
   <div class="side-wrap">
     <div class="side-label">Front</div>
     <div class="card">
       <div class="front">
+
         <div class="f-top">
           <div>
-            <div class="f-name"><span class="highlight">Bismillah</span> Electric Store</div>
+            <div class="f-name"><span class="hl">Bismillah</span> Electric Store</div>
             <div class="f-sub">Electrical &amp; Solar Specialists</div>
           </div>
           <div class="f-badge">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <!-- Lightning bolt -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
               <path d="M13 2L4.5 13.5H11L10 22L19.5 10.5H13L13 2Z" fill="#cc1a1a" stroke="#cc1a1a" stroke-width="0.5" stroke-linejoin="round"/>
             </svg>
           </div>
         </div>
 
         <div class="f-address">
-          <svg width="9" height="9" viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)">
+          <svg width="9" height="9" viewBox="0 0 24 24" fill="rgba(255,255,255,0.62)">
             <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
           </svg>
           <div class="f-address-text">Near Wapda Market, Sanghoi, Jhelum, Punjab</div>
@@ -274,37 +396,175 @@
 
         <div class="f-band">CHINA FITTING · FANS · ENERGY SAVERS · AIR COOLERS · WASHING MACHINES · SOLAR PLATES · INVERTERS · ACCESSORIES</div>
 
-        <div class="f-bottom">
-          <div>
-            <div class="f-prop-label">Proprietor</div>
-            <div class="f-prop-name">Ahsan Mehmood</div>
-          </div>
-          <div class="f-phone-wrap">
-            <div class="f-phone-label">Call Us</div>
-            <div class="f-phone">0347-8219153</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="f-bottom-area">
 
-  <!-- BACK -->
+          <!-- Left: contact info -->
+          <div class="f-left">
+            <div>
+              <div class="f-label">Proprietor</div>
+              <div class="f-prop-name">Ahsan Mehmood</div>
+            </div>
+            <div>
+              <div class="f-label">Call Us</div>
+              <div class="f-phone">0347-8219153</div>
+            </div>
+          </div>
+
+          <!-- Right: product icon grid -->
+          <div class="f-right">
+
+            <!-- Row 1: MCB, Ceiling Fan, LED Bulb, Wire Coil -->
+            <div class="icons-row">
+
+              <!-- MCB / Circuit Breaker -->
+              <div class="picon">
+                <svg width="26" height="26" viewBox="0 0 28 28">
+                  <rect x="8" y="2" width="12" height="22" rx="2.5" fill="white" opacity="0.93"/>
+                  <rect x="10" y="4" width="8" height="5" rx="1" fill="rgba(180,20,20,0.35)"/>
+                  <rect x="11.5" y="10.5" width="5" height="1" rx="0.5" fill="rgba(0,0,0,0.15)"/>
+                  <rect x="11.5" y="12.5" width="5" height="1" rx="0.5" fill="rgba(0,0,0,0.15)"/>
+                  <rect x="11.5" y="14.5" width="5" height="1" rx="0.5" fill="rgba(0,0,0,0.15)"/>
+                  <circle cx="14" cy="20" r="2.5" fill="none" stroke="rgba(180,20,20,0.52)" stroke-width="1.5"/>
+                  <circle cx="14" cy="20" r="1" fill="rgba(180,20,20,0.52)"/>
+                </svg>
+                <span class="picon-lbl">MCB</span>
+              </div>
+
+              <!-- Ceiling Fan (top-down) -->
+              <div class="picon">
+                <svg width="26" height="26" viewBox="0 0 28 28">
+                  <g transform="translate(14,13)">
+                    <ellipse cx="0" cy="-7.5" rx="4.5" ry="2.5" fill="white" opacity="0.9"/>
+                    <ellipse cx="0" cy="-7.5" rx="4.5" ry="2.5" fill="white" opacity="0.9" transform="rotate(120)"/>
+                    <ellipse cx="0" cy="-7.5" rx="4.5" ry="2.5" fill="white" opacity="0.9" transform="rotate(240)"/>
+                    <circle cx="0" cy="0" r="3" fill="white" opacity="0.97"/>
+                    <circle cx="0" cy="0" r="1.2" fill="rgba(180,20,20,0.55)"/>
+                  </g>
+                </svg>
+                <span class="picon-lbl">Fan</span>
+              </div>
+
+              <!-- LED Bulb -->
+              <div class="picon">
+                <svg width="26" height="26" viewBox="0 0 28 28">
+                  <path d="M14 2.5C9.86 2.5 6.5 6 6.5 10.3c0 2.9 1.5 5.5 3.7 7V19.5h7.6V17.3c2.2-1.5 3.7-4.1 3.7-7C21.5 6 18.14 2.5 14 2.5z" fill="white" opacity="0.93"/>
+                  <rect x="10.5" y="19.5" width="7" height="1.8" rx="0.9" fill="rgba(255,255,255,0.78)"/>
+                  <rect x="11" y="21.5" width="6" height="1.8" rx="0.9" fill="rgba(255,255,255,0.58)"/>
+                  <rect x="11.5" y="23.3" width="5" height="1.4" rx="0.7" fill="rgba(255,255,255,0.38)"/>
+                  <ellipse cx="10.5" cy="8" rx="1.5" ry="3" fill="rgba(255,255,255,0.32)" transform="rotate(-15 10.5 8)"/>
+                </svg>
+                <span class="picon-lbl">Bulb</span>
+              </div>
+
+              <!-- Wire Coil -->
+              <div class="picon">
+                <svg width="26" height="26" viewBox="0 0 28 28">
+                  <circle cx="14" cy="14" r="10.5" fill="none" stroke="white" stroke-width="2.5" opacity="0.9"/>
+                  <circle cx="14" cy="14" r="7" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+                  <circle cx="14" cy="14" r="3.5" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                  <circle cx="14" cy="14" r="1.5" fill="rgba(255,255,255,0.48)"/>
+                  <path d="M24.5 14 Q27 10 24.5 7.5" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+                </svg>
+                <span class="picon-lbl">Wire</span>
+              </div>
+
+            </div>
+
+            <!-- Row 2: Air Cooler, Washing Machine, Solar Panel, Inverter -->
+            <div class="icons-row">
+
+              <!-- Air Cooler -->
+              <div class="picon">
+                <svg width="26" height="26" viewBox="0 0 28 28">
+                  <rect x="2.5" y="5" width="23" height="19" rx="2" fill="white" opacity="0.93"/>
+                  <rect x="4" y="7" width="14.5" height="15" rx="1" fill="rgba(0,0,0,0.055)"/>
+                  <line x1="7.5" y1="7" x2="7.5" y2="22" stroke="rgba(0,0,0,0.12)" stroke-width="1"/>
+                  <line x1="11" y1="7" x2="11" y2="22" stroke="rgba(0,0,0,0.12)" stroke-width="1"/>
+                  <line x1="14.5" y1="7" x2="14.5" y2="22" stroke="rgba(0,0,0,0.12)" stroke-width="1"/>
+                  <rect x="19.5" y="8" width="4" height="3.5" rx="0.8" fill="rgba(180,20,20,0.3)"/>
+                  <rect x="19.5" y="13" width="4" height="3.5" rx="0.8" fill="rgba(0,0,0,0.1)"/>
+                  <rect x="19.5" y="18" width="4" height="2.5" rx="0.8" fill="rgba(0,0,0,0.08)"/>
+                  <rect x="7" y="3" width="14" height="3" rx="1.5" fill="rgba(255,255,255,0.7)"/>
+                </svg>
+                <span class="picon-lbl">Cooler</span>
+              </div>
+
+              <!-- Washing Machine -->
+              <div class="picon">
+                <svg width="26" height="26" viewBox="0 0 28 28">
+                  <rect x="3" y="1.5" width="22" height="25" rx="2.5" fill="white" opacity="0.93"/>
+                  <rect x="5" y="4" width="7" height="2.5" rx="0.8" fill="rgba(180,20,20,0.25)"/>
+                  <circle cx="21.5" cy="5.3" r="1.5" fill="rgba(0,0,0,0.13)"/>
+                  <circle cx="14" cy="17" r="7.5" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/>
+                  <circle cx="14" cy="17" r="5" fill="rgba(180,20,20,0.07)" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+                  <circle cx="14" cy="17" r="2.2" fill="rgba(0,0,0,0.07)"/>
+                  <circle cx="10.5" cy="13.5" r="0.9" fill="rgba(0,0,0,0.1)"/>
+                  <circle cx="17.5" cy="13.5" r="0.9" fill="rgba(0,0,0,0.1)"/>
+                  <circle cx="10.5" cy="20.5" r="0.9" fill="rgba(0,0,0,0.1)"/>
+                  <circle cx="17.5" cy="20.5" r="0.9" fill="rgba(0,0,0,0.1)"/>
+                </svg>
+                <span class="picon-lbl">Washer</span>
+              </div>
+
+              <!-- Solar Panel -->
+              <div class="picon">
+                <svg width="26" height="26" viewBox="0 0 28 28">
+                  <rect x="1.5" y="4" width="25" height="17" rx="1.5" fill="rgba(255,255,255,0.15)" stroke="white" stroke-width="1.5" opacity="0.9"/>
+                  <rect x="3" y="5.5" width="6.5" height="5" rx="0.5" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.6)" stroke-width="0.5"/>
+                  <rect x="10.5" y="5.5" width="6.5" height="5" rx="0.5" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.6)" stroke-width="0.5"/>
+                  <rect x="18" y="5.5" width="6.5" height="5" rx="0.5" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.6)" stroke-width="0.5"/>
+                  <rect x="3" y="11.5" width="6.5" height="5" rx="0.5" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.6)" stroke-width="0.5"/>
+                  <rect x="10.5" y="11.5" width="6.5" height="5" rx="0.5" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.6)" stroke-width="0.5"/>
+                  <rect x="18" y="11.5" width="6.5" height="5" rx="0.5" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.6)" stroke-width="0.5"/>
+                  <line x1="9" y1="21" x2="7" y2="26" stroke="white" stroke-width="1.5" opacity="0.82"/>
+                  <line x1="19" y1="21" x2="21" y2="26" stroke="white" stroke-width="1.5" opacity="0.82"/>
+                  <line x1="5.5" y1="26" x2="22.5" y2="26" stroke="white" stroke-width="1.5" opacity="0.82"/>
+                </svg>
+                <span class="picon-lbl">Solar</span>
+              </div>
+
+              <!-- Inverter / UPS -->
+              <div class="picon">
+                <svg width="26" height="26" viewBox="0 0 28 28">
+                  <rect x="2.5" y="5" width="23" height="18" rx="2.5" fill="white" opacity="0.93"/>
+                  <rect x="4.5" y="7.5" width="12" height="8" rx="1" fill="rgba(0,80,0,0.1)" stroke="rgba(0,0,0,0.1)" stroke-width="0.5"/>
+                  <path d="M6 11.5 L7.8 9.5 L9.6 13.5 L11.4 9.5 L13.2 11.5" fill="none" stroke="rgba(20,130,20,0.72)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="20.5" cy="10" r="1.8" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1"/>
+                  <circle cx="23.5" cy="10" r="1.8" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1"/>
+                  <rect x="5" y="17.5" width="4" height="2.5" rx="0.5" fill="rgba(0,0,0,0.12)"/>
+                  <rect x="10.5" y="17.5" width="4" height="2.5" rx="0.5" fill="rgba(0,0,0,0.12)"/>
+                  <rect x="16" y="17.5" width="4" height="2.5" rx="0.5" fill="rgba(0,0,0,0.12)"/>
+                </svg>
+                <span class="picon-lbl">Inverter</span>
+              </div>
+
+            </div>
+          </div><!-- /f-right -->
+        </div><!-- /f-bottom-area -->
+
+      </div><!-- /front -->
+    </div><!-- /card -->
+  </div><!-- /side-wrap -->
+
+  <!-- ═══════════════ BACK ═══════════════ -->
   <div class="side-wrap">
     <div class="side-label">Back</div>
     <div class="card">
       <div class="back">
-        <div class="b-name"><span class="highlight">Bismillah</span> Electric Store</div>
-        <div class="b-line"></div>
-        <div class="b-tagline">Your Complete Electrical Solutions</div>
-        <div class="b-chips">
-          <span class="b-chip">China Fitting</span>
-          <span class="b-chip">Fans</span>
-          <span class="b-chip">Energy Savers</span>
-          <span class="b-chip">Air Coolers</span>
-          <span class="b-chip">Washing Machines</span>
-          <span class="b-chip">Solar Plates</span>
-          <span class="b-chip">Inverters</span>
-          <span class="b-chip">All Accessories</span>
+        <div class="b-inner">
+          <div class="b-name"><span class="hl">Bismillah</span> Electric Store</div>
+          <div class="b-div"></div>
+          <div class="b-tag">Your Complete Electrical Solutions</div>
+          <div class="b-grid">
+            <span class="b-chip">China Fitting</span>
+            <span class="b-chip">Ceiling Fans</span>
+            <span class="b-chip">Energy Savers</span>
+            <span class="b-chip">Air Coolers</span>
+            <span class="b-chip">Washing Machines</span>
+            <span class="b-chip">Solar Plates</span>
+            <span class="b-chip">Inverters</span>
+            <span class="b-chip">Accessories</span>
+          </div>
         </div>
       </div>
     </div>

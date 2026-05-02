@@ -6,7 +6,11 @@
 <title>Bismillah Electric Store — Letterhead</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 
   body {
     background: #d0d0d0;
@@ -14,11 +18,10 @@
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    padding: 40px 20px;
+    padding: 40px 20px 100px;
     font-family: 'Barlow', sans-serif;
   }
 
-  /* A4 page */
   .page {
     width: 794px;
     min-height: 1123px;
@@ -29,258 +32,232 @@
     position: relative;
   }
 
-  /* ── HEADER ─────────────────────────────── */
+  /* Red left accent bar */
+  .page::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: #cc1a1a;
+  }
+
+  /* ── HEADER ── */
   .header {
     background: #cc1a1a;
     background-image: radial-gradient(circle, rgba(255,255,255,0.09) 1px, transparent 1px);
     background-size: 10px 10px;
-    padding: 22px 48px 22px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
+    padding: 22px 48px;
+    display: flex; justify-content: space-between; align-items: center; gap: 20px;
     min-height: 90px;
   }
-
   .header-left { display: flex; flex-direction: column; gap: 4px; }
-
   .brand-name {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 34px;
-    font-weight: 900;
-    color: #fff;
-    text-transform: uppercase;
-    letter-spacing: -0.01em;
-    line-height: 1;
-    white-space: nowrap;
+    font-size: 34px; font-weight: 900; color: #fff;
+    text-transform: uppercase; letter-spacing: -0.01em; line-height: 1; white-space: nowrap;
   }
   .brand-name span { color: #f5c300; }
-
   .brand-tagline {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 10px;
-    font-weight: 700;
-    color: rgba(255,255,255,0.65);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    margin-top: 5px;
-    white-space: nowrap;
+    font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.65);
+    letter-spacing: 0.16em; text-transform: uppercase; margin-top: 5px; white-space: nowrap;
   }
-
-  .header-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 4px;
-  }
-
+  .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
   .header-phone {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 22px;
-    font-weight: 900;
-    color: #f5c300;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
+    font-size: 22px; font-weight: 900; color: #f5c300; letter-spacing: 0.02em; white-space: nowrap;
   }
+  .header-address { font-size: 11px; color: rgba(255,255,255,0.75); text-align: right; line-height: 1.5; }
 
-  .header-address {
-    font-size: 11px;
-    color: rgba(255,255,255,0.75);
-    text-align: right;
-    line-height: 1.5;
-  }
-
-  /* Gold band */
   .gold-band {
     background: #f5c300;
     padding: 6px 48px;
-    font-size: 9.5px;
-    font-weight: 700;
-    color: #6b4400;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: 9.5px; font-weight: 700; color: #6b4400;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
-  /* ── CONTENT AREA ───────────────────────── */
+  /* ── CONTENT ── */
   .content {
     flex: 1;
     padding: 36px 48px;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
+    display: flex; flex-direction: column; gap: 0;
   }
 
   /* Date / Ref row */
   .meta-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
+    display: flex; justify-content: space-between; align-items: flex-start;
     margin-bottom: 28px;
   }
   .meta-field { display: flex; flex-direction: column; gap: 4px; }
   .meta-label {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #aaa;
+    font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #aaa;
   }
   .meta-value {
-    font-size: 13px;
-    font-weight: 600;
-    color: #1a1a1a;
+    font-size: 13px; font-weight: 600; color: #1a1a1a;
     border-bottom: 1.5px solid #e0e0e0;
-    padding-bottom: 3px;
-    min-width: 160px;
+    padding-bottom: 3px; min-width: 160px; min-height: 22px;
   }
 
-  /* To / Subject */
-  .to-block { margin-bottom: 24px; }
+  /* To */
+  .to-block { margin-bottom: 20px; }
   .to-label {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #aaa;
-    margin-bottom: 4px;
+    font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #aaa; margin-bottom: 4px;
   }
   .to-value {
-    font-size: 14px;
-    font-weight: 600;
-    color: #1a1a1a;
+    font-size: 14px; font-weight: 600; color: #1a1a1a;
     border-bottom: 1.5px solid #e0e0e0;
-    padding-bottom: 4px;
-    min-width: 280px;
-    display: inline-block;
+    padding-bottom: 4px; min-height: 24px;
+    display: block;
   }
 
+  /* Subject */
   .subject-row {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    margin-bottom: 28px;
-    padding-bottom: 10px;
+    display: flex; align-items: baseline; gap: 10px;
+    margin-bottom: 28px; padding-bottom: 10px;
     border-bottom: 2px solid #cc1a1a;
   }
   .subject-label {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #cc1a1a;
-    white-space: nowrap;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: #cc1a1a; white-space: nowrap;
   }
   .subject-value {
-    flex: 1;
-    font-size: 14px;
-    font-weight: 600;
-    color: #1a1a1a;
+    flex: 1; font-size: 14px; font-weight: 600; color: #1a1a1a;
+    min-height: 22px;
   }
 
-  /* Body text lines */
+  /* ── WRITING AREA ── */
+  /* A single contenteditable div with ruled lines as background */
   .body-lines {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
     flex: 1;
+    min-height: 420px;
+    outline: none;
+    font-size: 13.5px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    color: #1a1a1a;
+    line-height: 36px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 35px,
+      #e2e2e2 35px,
+      #e2e2e2 36px
+    );
+    background-attachment: local;
+    padding-top: 8px;
+    cursor: text;
+    word-break: break-word;
+    caret-color: #cc1a1a;
   }
-  .line {
-    height: 1px;
-    background: #e8e8e8;
-    width: 100%;
+  .body-lines:empty::before {
+    content: 'Start typing your letter here...';
+    color: #c8c8c8;
+    font-style: italic;
+    pointer-events: none;
   }
-  .line-group { display: flex; flex-direction: column; gap: 18px; }
 
-  /* Signature */
+  /* ── SIGNATURE ── */
   .signature-area {
-    margin-top: 48px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
+    margin-top: 40px;
+    display: flex; justify-content: space-between; align-items: flex-end;
   }
   .sig-block { display: flex; flex-direction: column; gap: 4px; }
   .sig-line { width: 160px; height: 1px; background: #1a1a1a; margin-bottom: 4px; }
   .sig-name {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 15px;
-    font-weight: 800;
-    color: #1a1a1a;
-    text-transform: uppercase;
+    font-size: 15px; font-weight: 800; color: #1a1a1a; text-transform: uppercase;
   }
   .sig-title { font-size: 11px; color: #888; font-weight: 500; }
 
   .stamp-circle {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
+    width: 72px; height: 72px; border-radius: 50%;
     border: 2.5px dashed #cc1a1a;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     opacity: 0.25;
   }
   .stamp-text {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 9px;
-    font-weight: 700;
-    color: #cc1a1a;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    text-align: center;
-    line-height: 1.4;
+    font-size: 9px; font-weight: 700; color: #cc1a1a;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    text-align: center; line-height: 1.4;
   }
 
-  /* ── FOOTER ─────────────────────────────── */
+  /* ── FOOTER ── */
   .footer {
     border-top: 3px solid #cc1a1a;
     padding: 14px 48px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
   }
   .footer-brand {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 13px;
-    font-weight: 800;
-    color: #cc1a1a;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-size: 13px; font-weight: 800; color: #cc1a1a;
+    text-transform: uppercase; letter-spacing: 0.04em;
   }
-  .footer-center {
-    font-size: 10px;
-    color: #aaa;
-    text-align: center;
-    line-height: 1.5;
+  .footer-center { font-size: 10px; color: #aaa; text-align: center; line-height: 1.5; }
+  .footer-right { font-size: 10px; color: #888; text-align: right; line-height: 1.5; }
+
+  /* ── EDITABLE FIELD STYLES ── */
+  [contenteditable] {
+    cursor: text; outline: none;
+    transition: background 0.12s;
+    border-radius: 2px;
   }
-  .footer-right {
-    font-size: 10px;
-    color: #888;
-    text-align: right;
-    line-height: 1.5;
+  [contenteditable]:hover { background: rgba(204,26,26,0.03); }
+  [contenteditable]:focus { background: rgba(204,26,26,0.05); }
+
+  [contenteditable]:empty::before {
+    content: attr(data-placeholder);
+    color: #c8c8c8;
+    pointer-events: none;
+    font-weight: 400;
+    font-style: italic;
   }
 
-  /* Red left accent bar */
-  .page::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 5px;
-    background: #cc1a1a;
+  /* Body area focus: keep line background visible */
+  .body-lines:focus { background-color: transparent; }
+
+  /* ── PRINT BUTTON ── */
+  .print-btn {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    background: #cc1a1a; color: #fff; border: none;
+    padding: 13px 26px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    border-radius: 6px; cursor: pointer;
+    box-shadow: 0 4px 18px rgba(204,26,26,0.45);
+    z-index: 100;
+    transition: background 0.15s, transform 0.1s;
   }
+  .print-btn:hover { background: #b01515; transform: translateY(-1px); }
 
   @media print {
     body { background: none; padding: 0; }
     .page { box-shadow: none; width: 100%; min-height: 100vh; }
+    .print-btn { display: none; }
+    [contenteditable]:empty::before { content: ''; }
+    .body-lines:empty::before { content: ''; }
+    [contenteditable]:hover, [contenteditable]:focus { background: transparent !important; }
+    .body-lines {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 35px,
+        #e2e2e2 35px,
+        #e2e2e2 36px
+      ) !important;
+    }
   }
 </style>
 </head>
 <body>
+
+  <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+
   <div class="page">
 
     <!-- HEADER -->
@@ -291,74 +268,46 @@
       </div>
       <div class="header-right">
         <div class="header-phone">0347-8219153</div>
-        <div class="header-address">
-          Near Wapda Market, Sanghoi<br>
-          Jhelum, Punjab, Pakistan
-        </div>
+        <div class="header-address">Near Wapda Market, Sanghoi<br>Jhelum, Punjab, Pakistan</div>
       </div>
     </div>
 
     <!-- GOLD BAND -->
-    <div class="gold-band">
-      China Fitting &nbsp;·&nbsp; Fans &nbsp;·&nbsp; Energy Savers &nbsp;·&nbsp; Air Coolers &nbsp;·&nbsp; Washing Machines &nbsp;·&nbsp; Solar Plates &nbsp;·&nbsp; Inverters &nbsp;·&nbsp; All Electrical Accessories
-    </div>
+    <div class="gold-band">China Fitting &nbsp;·&nbsp; Fans &nbsp;·&nbsp; Energy Savers &nbsp;·&nbsp; Air Coolers &nbsp;·&nbsp; Washing Machines &nbsp;·&nbsp; Solar Plates &nbsp;·&nbsp; Inverters &nbsp;·&nbsp; All Electrical Accessories</div>
 
     <!-- CONTENT -->
     <div class="content">
 
-      <!-- Date / Ref -->
+      <!-- Date / Ref / Page -->
       <div class="meta-row">
         <div class="meta-field">
           <div class="meta-label">Date</div>
-          <div class="meta-value">&nbsp;</div>
+          <div class="meta-value" contenteditable="true" data-placeholder="DD / MM / YYYY"></div>
         </div>
         <div class="meta-field">
           <div class="meta-label">Reference No.</div>
-          <div class="meta-value">&nbsp;</div>
+          <div class="meta-value" contenteditable="true" data-placeholder="REF-001"></div>
         </div>
         <div class="meta-field">
           <div class="meta-label">Page</div>
-          <div class="meta-value" style="min-width:60px;">&nbsp;</div>
+          <div class="meta-value" style="min-width:60px;" contenteditable="true" data-placeholder="1 of 1"></div>
         </div>
       </div>
 
       <!-- To -->
       <div class="to-block">
         <div class="to-label">To</div>
-        <div class="to-value">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>
+        <div class="to-value" contenteditable="true" data-placeholder="Recipient name, company, address..."></div>
       </div>
 
       <!-- Subject -->
       <div class="subject-row">
         <div class="subject-label">Subject:</div>
-        <div class="subject-value">&nbsp;</div>
+        <div class="subject-value" contenteditable="true" data-placeholder="Enter subject here..."></div>
       </div>
 
-      <!-- Writing lines -->
-      <div class="body-lines">
-        <div class="line-group">
-          <div class="line"></div>
-          <div class="line"></div>
-          <div class="line"></div>
-          <div class="line"></div>
-          <div class="line"></div>
-          <div class="line"></div>
-          <div class="line"></div>
-          <div class="line"></div>
-          <div class="line"></div>
-          <div class="line"></div>
-          <div class="line"></div>
-          <div class="line"></div>
-          <div class="line"></div>
-          <div class="line"></div>
-          <div class="line"></div>
-          <div class="line"></div>
-          <div class="line"></div>
-          <div class="line"></div>
-          <div class="line"></div>
-          <div class="line"></div>
-        </div>
-      </div>
+      <!-- Writing area with ruled lines -->
+      <div class="body-lines" contenteditable="true"></div>
 
       <!-- Signature -->
       <div class="signature-area">
@@ -381,10 +330,7 @@
         Near Wapda Market, Sanghoi, Jhelum, Punjab<br>
         China Fitting · Fans · Energy Savers · Air Coolers · Solar · Inverters
       </div>
-      <div class="footer-right">
-        📞 0347-8219153<br>
-        Proprietor: Ahsan Mehmood
-      </div>
+      <div class="footer-right">0347-8219153<br>Proprietor: Ahsan Mehmood</div>
     </div>
 
   </div>
