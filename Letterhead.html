@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bismillah Electric Store — Letterhead</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #d0d0d0;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 20px;
+    font-family: 'Barlow', sans-serif;
+  }
+
+  /* A4 page */
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #fff;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* ── HEADER ─────────────────────────────── */
+  .header {
+    background: #cc1a1a;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.09) 1px, transparent 1px);
+    background-size: 10px 10px;
+    padding: 22px 48px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    min-height: 90px;
+  }
+
+  .header-left { display: flex; flex-direction: column; gap: 4px; }
+
+  .brand-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 34px;
+    font-weight: 900;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .brand-name span { color: #f5c300; }
+
+  .brand-tagline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-top: 5px;
+    white-space: nowrap;
+  }
+
+  .header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .header-phone {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: #f5c300;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .header-address {
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+    text-align: right;
+    line-height: 1.5;
+  }
+
+  /* Gold band */
+  .gold-band {
+    background: #f5c300;
+    padding: 6px 48px;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #6b4400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ── CONTENT AREA ───────────────────────── */
+  .content {
+    flex: 1;
+    padding: 36px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* Date / Ref row */
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 28px;
+  }
+  .meta-field { display: flex; flex-direction: column; gap: 4px; }
+  .meta-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #aaa;
+  }
+  .meta-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a1a;
+    border-bottom: 1.5px solid #e0e0e0;
+    padding-bottom: 3px;
+    min-width: 160px;
+  }
+
+  /* To / Subject */
+  .to-block { margin-bottom: 24px; }
+  .to-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 4px;
+  }
+  .to-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    border-bottom: 1.5px solid #e0e0e0;
+    padding-bottom: 4px;
+    min-width: 280px;
+    display: inline-block;
+  }
+
+  .subject-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 28px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #cc1a1a;
+  }
+  .subject-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #cc1a1a;
+    white-space: nowrap;
+  }
+  .subject-value {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+
+  /* Body text lines */
+  .body-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    flex: 1;
+  }
+  .line {
+    height: 1px;
+    background: #e8e8e8;
+    width: 100%;
+  }
+  .line-group { display: flex; flex-direction: column; gap: 18px; }
+
+  /* Signature */
+  .signature-area {
+    margin-top: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .sig-block { display: flex; flex-direction: column; gap: 4px; }
+  .sig-line { width: 160px; height: 1px; background: #1a1a1a; margin-bottom: 4px; }
+  .sig-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: #1a1a1a;
+    text-transform: uppercase;
+  }
+  .sig-title { font-size: 11px; color: #888; font-weight: 500; }
+
+  .stamp-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 2.5px dashed #cc1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.25;
+  }
+  .stamp-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    color: #cc1a1a;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  /* ── FOOTER ─────────────────────────────── */
+  .footer {
+    border-top: 3px solid #cc1a1a;
+    padding: 14px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .footer-brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: #cc1a1a;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .footer-center {
+    font-size: 10px;
+    color: #aaa;
+    text-align: center;
+    line-height: 1.5;
+  }
+  .footer-right {
+    font-size: 10px;
+    color: #888;
+    text-align: right;
+    line-height: 1.5;
+  }
+
+  /* Red left accent bar */
+  .page::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: #cc1a1a;
+  }
+
+  @media print {
+    body { background: none; padding: 0; }
+    .page { box-shadow: none; width: 100%; min-height: 100vh; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="header-left">
+        <div class="brand-name"><span>Bismillah</span> Electric Store</div>
+        <div class="brand-tagline">Electrical &amp; Solar Specialists · Sanghoi, Jhelum</div>
+      </div>
+      <div class="header-right">
+        <div class="header-phone">0347-8219153</div>
+        <div class="header-address">
+          Near Wapda Market, Sanghoi<br>
+          Jhelum, Punjab, Pakistan
+        </div>
+      </div>
+    </div>
+
+    <!-- GOLD BAND -->
+    <div class="gold-band">
+      China Fitting &nbsp;·&nbsp; Fans &nbsp;·&nbsp; Energy Savers &nbsp;·&nbsp; Air Coolers &nbsp;·&nbsp; Washing Machines &nbsp;·&nbsp; Solar Plates &nbsp;·&nbsp; Inverters &nbsp;·&nbsp; All Electrical Accessories
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- Date / Ref -->
+      <div class="meta-row">
+        <div class="meta-field">
+          <div class="meta-label">Date</div>
+          <div class="meta-value">&nbsp;</div>
+        </div>
+        <div class="meta-field">
+          <div class="meta-label">Reference No.</div>
+          <div class="meta-value">&nbsp;</div>
+        </div>
+        <div class="meta-field">
+          <div class="meta-label">Page</div>
+          <div class="meta-value" style="min-width:60px;">&nbsp;</div>
+        </div>
+      </div>
+
+      <!-- To -->
+      <div class="to-block">
+        <div class="to-label">To</div>
+        <div class="to-value">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>
+      </div>
+
+      <!-- Subject -->
+      <div class="subject-row">
+        <div class="subject-label">Subject:</div>
+        <div class="subject-value">&nbsp;</div>
+      </div>
+
+      <!-- Writing lines -->
+      <div class="body-lines">
+        <div class="line-group">
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+        </div>
+      </div>
+
+      <!-- Signature -->
+      <div class="signature-area">
+        <div class="sig-block">
+          <div class="sig-line"></div>
+          <div class="sig-name">Ahsan Mehmood</div>
+          <div class="sig-title">Proprietor, Bismillah Electric Store</div>
+        </div>
+        <div class="stamp-circle">
+          <div class="stamp-text">Official<br>Stamp</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="footer-brand">Bismillah Electric Store</div>
+      <div class="footer-center">
+        Near Wapda Market, Sanghoi, Jhelum, Punjab<br>
+        China Fitting · Fans · Energy Savers · Air Coolers · Solar · Inverters
+      </div>
+      <div class="footer-right">
+        📞 0347-8219153<br>
+        Proprietor: Ahsan Mehmood
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
